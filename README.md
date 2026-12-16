@@ -6,23 +6,6 @@ Many COD parcels come back because nobody checked the order before it was shippe
 them on WhatsApp, confirms the order and the address, and updates the store's dashboard. It works in English, Urdu and
 Roman Urdu.
 
-> **Status:** working demo. Calls are started from the dashboard and run in the browser or over WhatsApp.
-> Automatic phone dialling (Twilio/Plivo) is not connected yet.
-
-## Contents
-
-- [Features](#features)
-- [How it works](#how-it-works)
-- [Tech stack](#tech-stack)
-- [Setup](#setup)
-- [Run the project](#run-the-project)
-- [Try it](#try-it)
-- [WhatsApp setup (optional)](#whatsapp-setup-optional)
-- [Demo data](#demo-data)
-- [Tests](#tests)
-- [Troubleshooting](#troubleshooting)
-- [Security](#security)
-
 ## Features
 
 - Voice calls that confirm, cancel or correct an order, in the language the customer answers in
