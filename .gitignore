@@ -1,0 +1,31 @@
+# Secrets: every service reads its settings from a local env file. Copy the .env.example next to it instead.
+.env
+.env.*
+!.env.example
+
+# Your own recordings and videos
+/video_raw/
+*.mp4
+*.wav
+
+# Dependencies (installed with composer / npm / pip)
+node_modules/
+/backend/vendor/
+.venv/
+
+# Build output, caches and logs
+/orvello/.next/
+*.tsbuildinfo
+__pycache__/
+.pytest_cache/
+.phpunit.result.cache
+*.log
+
+# Local databases
+*.sqlite
+
+# Editor and OS
+/.vscode/
+.idea/
+.DS_Store
+Thumbs.db
