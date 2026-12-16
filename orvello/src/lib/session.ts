@@ -12,8 +12,8 @@ import { redirect } from "next/navigation";
 export const SESSION_COOKIE = "orvello_session";
 const MAX_AGE = 60 * 60 * 12; // seconds
 
-const DEFAULT_EMAIL = "demo@orvello.ai";
-const DEFAULT_PASSWORD = "orvello-demo";
+const DEFAULT_EMAIL = "orvello";
+const DEFAULT_PASSWORD = "orvello123";
 
 export function demoAccount() {
   const custom = Boolean(process.env.DEMO_PASSWORD);

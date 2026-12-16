@@ -175,7 +175,7 @@ npm.cmd run dev
 ## Try it
 
 1. Open the storefront and place an order. Use a Pakistani mobile number, such as `0300 1234567`.
-2. Open the dashboard and sign in with the demo account: `demo@orvello.ai` / `orvello-demo`.
+2. Open the dashboard and sign in with the demo account: `orvello` / `orvello123`.
 3. Open the order and press **Start AI call**.
 4. Allow the microphone and answer the agent. Headphones work best, because they prevent echo.
 
