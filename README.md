@@ -1,9 +1,10 @@
 # Orvello AI
 
-**An AI voice agent that confirms cash-on-delivery (COD) orders for online stores, in English, Urdu and Roman Urdu.**
+Order confirmation for online stores that sell cash on delivery.
 
-Unconfirmed COD orders often come back as returns, and the store pays for the shipping. Orvello contacts the customer
-before the parcel ships, confirms, updates or cancels the order, and records the result in a merchant dashboard.
+Many COD parcels come back because nobody checked the order before it was shipped. Orvello calls the customer or messages
+them on WhatsApp, confirms the order and the address, and updates the store's dashboard. It works in English, Urdu and
+Roman Urdu.
 
 > **Status:** working demo. Calls are started from the dashboard and run in the browser or over WhatsApp.
 > Automatic phone dialling (Twilio/Plivo) is not connected yet.
@@ -24,13 +25,15 @@ before the parcel ships, confirms, updates or cancels the order, and records the
 
 ## Features
 
-- **AI voice agent:** talks to customers in English, Urdu or Roman Urdu, and lets them interrupt mid-sentence
-- **Safe decisions:** the LLM only interprets what the customer says; fixed rules decide whether to confirm or cancel
-- **Address changes on the call:** takes the new address, reads it back and saves it to the order
-- **WhatsApp confirmation:** customers reply 1 to confirm, 2 to cancel, or send UPDATE to change their details
-- **Retries and risk checks:** schedules follow-up calls and holds new orders from customers with repeated failed orders
-- **Merchant dashboard:** orders, call recordings, transcripts, customer history and analytics
-- **Fallbacks:** if the main LLM fails, the agent switches to Groq, then to keyword rules
+- Voice calls that confirm, cancel or correct an order, in the language the customer answers in
+- Customers can interrupt, ask questions or give a new address during the call
+- Confirmation over WhatsApp, with a reminder when there is no reply
+- Follow-up calls when a customer is busy or undecided
+- New orders are put on hold when a customer has several failed orders
+- Dashboard with orders, recordings, transcripts, customer history and analytics
+
+The language model only works out what the customer means. Fixed rules make the final decision, so it cannot confirm or
+cancel an order by itself. If the main model is unavailable, the agent switches to a backup and then to keyword matching.
 
 ## How it works
 

@@ -13,7 +13,7 @@ export async function login(_previous: LoginState, formData: FormData): Promise<
   const password = String(formData.get("password") ?? "");
 
   if (!checkCredentials(email, password)) {
-    return { error: "That email and password don't match the demo account.", email };
+    return { error: "Those sign-in details are not correct.", email };
   }
   await createSession(email.trim().toLowerCase());
   redirect(safeNext(formData.get("next")));

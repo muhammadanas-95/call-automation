@@ -18,10 +18,11 @@ export function LoginForm({ demo }: { demo: { email: string; password: string } 
     <form action={action} className="space-y-4">
       <input type="hidden" name="next" value={next} />
       <label className="block text-sm font-medium text-slate-700">
-        Email
+        Email or username
         <input
           name="email"
-          type="email"
+          type="text"
+          autoCapitalize="none"
           required
           autoComplete="username"
           defaultValue={state.email ?? demo?.email ?? ""}
