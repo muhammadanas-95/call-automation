@@ -10,6 +10,7 @@ import {
   updateOrderStatus,
 } from "@/lib/api";
 import { voiceSocketUrl } from "@/lib/call-token";
+import { DEMO, type Lang } from "@/lib/demo/script";
 import { getSession, requireSession } from "@/lib/session";
 import { isOrderStatus } from "@/lib/types";
 
@@ -35,6 +36,22 @@ export async function startAiCall(orderId: number, lang: "en" | "ur" = "en"): Pr
   if (!order) throw new Error("Order not found");
   if (order.held) throw new Error("This order is on hold. Release it first.");
   return { url: voiceSocketUrl(order.id, lang === "ur" ? "ur" : "en") };
+}
+
+/** Hosted demo only: the opening line of a scripted call. */
+export async function startDemoCall(orderId: number, lang: Lang): Promise<{ greeting: string }> {
+  await requireSession();
+  if (!DEMO) throw new Error("Not available");
+  const { demoGreeting } = await import("@/lib/demo/backend");
+  return { greeting: await demoGreeting(orderId, lang === "ur" ? "ur" : "en") };
+}
+
+/** Hosted demo only: saves a scripted call for this visitor. */
+export async function finishDemoCall(orderId: number, lang: Lang, replies: string[], seconds: number) {
+  await requireSession();
+  if (!DEMO) throw new Error("Not available");
+  const { saveDemoCall } = await import("@/lib/demo/backend");
+  await saveDemoCall(orderId, lang === "ur" ? "ur" : "en", replies.map(String), Number(seconds));
 }
 
 export interface WhatsAppCallSetup {
