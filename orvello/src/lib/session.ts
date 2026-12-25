@@ -3,6 +3,7 @@ import "server-only";
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
+import { DEMO } from "./demo/script";
 
 /**
  * Demo sign-in for the merchant dashboard: one account from the environment and a signed, http-only cookie.
@@ -27,6 +28,8 @@ export function demoAccount() {
 
 function secret(): string {
   const value = process.env.SESSION_SECRET ?? process.env.VOICE_CALL_SECRET ?? process.env.ORVELLO_DASHBOARD_TOKEN;
+  // The hosted demo shows its password on the login page and holds only sample data, so its cookie guards nothing.
+  if (!value && DEMO) return "orvello-public-demo";
   if (!value) throw new Error("SESSION_SECRET is not configured");
   return value;
 }

@@ -1,6 +1,7 @@
 import "server-only";
 
 import { cacheLife, cacheTag } from "next/cache";
+import { DEMO } from "./demo/script";
 import type {
   Analytics,
   Category,
@@ -39,6 +40,12 @@ async function request<T>(path: string, init: RequestInit & { dashboard?: boolea
 
 /** The whole JSON body (for endpoints that return more than `data`). */
 async function send(path: string, init: RequestInit & { dashboard?: boolean } = {}) {
+  if (DEMO) {
+    const { status, body } = await (await import("./demo/backend")).handle(path, init);
+    if (status >= 400) throw new ApiError(status, body.message ?? "Request failed", body.errors);
+    return body;
+  }
+
   const headers = new Headers(init.headers);
   headers.set("Accept", "application/json");
   if (init.body) headers.set("Content-Type", "application/json");
