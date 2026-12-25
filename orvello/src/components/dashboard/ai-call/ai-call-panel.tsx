@@ -18,7 +18,9 @@ import {
   TriangleAlert,
 } from "lucide-react";
 import { refreshOrder } from "@/app/dashboard/actions";
+import { DEMO } from "@/lib/demo/script";
 import { REFRESH_EVENT } from "../notification-bell";
+import { useDemoCall } from "./use-demo-call";
 import {
   type Analysis,
   type CallChannel,
@@ -27,6 +29,10 @@ import {
   type Outcome,
   useVoiceCall,
 } from "./use-voice-call";
+
+const useCall: (orderId: number) => ReturnType<typeof useVoiceCall> & Partial<ReturnType<typeof useDemoCall>> = DEMO
+  ? useDemoCall
+  : useVoiceCall;
 
 const PHASE_LABEL: Record<CallPhase, string> = {
   idle: "Ready to call",
@@ -170,7 +176,7 @@ export function AiCallPanel({
   whatsAppCalls?: boolean;
   phone?: string;
 }) {
-  const call = useVoiceCall(orderId);
+  const call = useCall(orderId);
   const [lang, setLang] = useState<"en" | "ur">("en");
   const [channel, setChannel] = useState<CallChannel>(whatsAppCalls ? "whatsapp" : "browser");
   const scroller = useRef<HTMLDivElement>(null);
@@ -249,6 +255,11 @@ export function AiCallPanel({
               The agent rings {firstName} on WhatsApp{phone ? ` (${phone})` : ""}, confirms the order and address, then
               updates this order automatically. You hear both sides here; keep this tab open until the call ends.
             </p>
+          ) : DEMO ? (
+            <p className="mt-1 text-sm text-white/55">
+              A scripted demo of the call. You play {firstName}: pick what to say, and the agent answers and updates this
+              order automatically. In the full product, customers simply talk to the AI in English, Urdu or Roman Urdu.
+            </p>
           ) : (
             <p className="mt-1 text-sm text-white/55">
               Test the voice agent in your browser. You play {firstName}: speak into your mic and the agent confirms the
@@ -277,7 +288,7 @@ export function AiCallPanel({
                 </button>
               ))}
             </div>
-            <p className="mt-1.5 text-[11px] text-white/35">The agent switches if the customer answers in the other language.</p>
+            {!DEMO && <p className="mt-1.5 text-[11px] text-white/35">The agent switches if the customer answers in the other language.</p>}
           </div>
           {held && (
             <p className="mt-3 rounded-lg bg-red-500/15 px-3 py-2 text-xs text-red-200">
@@ -289,7 +300,7 @@ export function AiCallPanel({
               This order is already decided — a call will still update it.
             </p>
           )}
-          {channel === "browser" && (
+          {channel === "browser" && !DEMO && (
             <p className="mt-3 flex items-center gap-2 text-xs text-white/40">
               <Headphones className="h-3.5 w-3.5" /> Use headphones so the agent doesn&apos;t hear itself.
             </p>
@@ -335,6 +346,22 @@ export function AiCallPanel({
               ))}
             </AnimatePresence>
           </div>
+
+          {call.replies && call.replies.length > 0 && (
+            <div className="space-y-1.5">
+              <p className="text-xs text-white/45">Reply as {firstName}</p>
+              {call.replies.map((r) => (
+                <button
+                  key={r.key}
+                  dir="auto"
+                  onClick={() => call.reply?.(r.key)}
+                  className="block w-full rounded-xl bg-white/[0.06] px-3 py-2 text-start text-sm text-white/85 ring-1 ring-inset ring-white/10 hover:bg-white/15"
+                >
+                  {r.text}
+                </button>
+              ))}
+            </div>
+          )}
 
           <Understanding a={call.analysis} />
           <ResponseTime m={call.metrics} />
